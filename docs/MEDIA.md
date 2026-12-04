@@ -22,4 +22,4 @@ compressed for the web. **None of the media shows identifiable people.** None is
 | `port` | `port.webp` | [Drone Shot of the Miami Port at Sunset (Pexels photo 8530566)](https://www.pexels.com/photo/drone-shot-of-the-miami-part-at-sunset-8530566/) |
 | `palms` | `palms.webp` | [Scenic Miami Skyline Overlooking Palm Trees and Waterfront (Pexels photo 28426337)](https://www.pexels.com/photo/scenic-miami-skyline-overlooking-palm-trees-and-waterfront-28426337/), cropped |
 
-Fonts: Bricolage Grotesque and Manrope (SIL Open Font License), self-hosted from Google Fonts.
+Fonts: Source Serif 4 and Inter (SIL Open Font License), self-hosted from Google Fonts.

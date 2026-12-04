@@ -49,7 +49,7 @@ Clarity Session price, length, host and guarantee are set in `site.config.mjs` â
 ## Design
 
 - **Palette:** midnight harbor `#0C1B26`, mango `#F4A93B` (buttons, dark text), palm green `#17704F`, mint `#8FDDB8`, sand `#F2E9DA`, shell `#FBF8F2`
-- **Type:** Bricolage Grotesque (display) and Manrope (text), both self-hosted
+- **Type:** Source Serif 4 (headings) and Inter (text), both self-hosted (SIL Open Font License)
 - **Logo:** a rounded diamond with a palm leaning over a wooden quay above the water (`src/brand.mjs`) â€” unchanged, matches the Google Business Profile
 - **Heroes:** background videos (skyline, marina, sunset bay, night skyline) on desktop; phones get poster images. Full-width photo sections with glass cards.
 
