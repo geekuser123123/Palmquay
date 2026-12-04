@@ -89,7 +89,7 @@ export default {
     name: 'Clarity Session',
     price: '$125',
     minutes: 15,
-    host: 'Our in-house attorney', // owner asked to show the role, not a name
+    host: 'Session led by a licensed attorney', // owner asked to show the role, not a name
     guarantee: null, // owner's satisfaction / refund terms, in plain words
     bookingWebhookUrl: null, // n8n webhook for session requests (https), or null
   },
