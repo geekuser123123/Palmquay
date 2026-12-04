@@ -3,7 +3,7 @@ import { pageHero, esc, B, cfg, phoneHtml, emailHtml } from '../lib.mjs';
 const UPDATED = 'November 5, 2026';
 const N = esc(B.publicName);
 const contactBlock = () =>
-  `<div class="legal-contact"><p><strong>${N}</strong><br>Phone: ${phoneHtml()}<br>${B.email ? `Email: ${emailHtml()}<br>` : ''}Online: <a href="/#contact">contact form</a></p></div>`;
+  `<div class="legal-contact"><p><strong>${N}</strong><br>Phone: ${phoneHtml()}<br>${B.email ? `Email: ${emailHtml()}<br>` : ''}Online: <a href="/contact/">contact form</a></p></div>`;
 
 function legal({ path, name, title, description, lead, toc, body }) {
   const crumbs = [
@@ -207,7 +207,7 @@ export const thankYou = {
   body: () => `
 ${pageHero({ kicker: 'Request received', title: 'Thank you — we’ll be in touch', lead: 'We will review your message and contact you to arrange a time to talk.' })}
 <section class="section section--tight-top"><div class="container narrow center">
-  <p>While you wait, read our short <a href="/#learn">401(k) basics</a> or the <a href="/#faq">FAQ</a>.</p>
+  <p>While you wait, read our short <a href="/learn/">401(k) basics</a> or the <a href="/learn/#faq">FAQ</a>.</p>
   <a class="btn btn--dark" href="/">Back to the homepage</a>
 </div></section>`,
 };
@@ -221,6 +221,6 @@ export const notFound = {
   body: () => `
 ${pageHero({ kicker: 'Error 404', title: 'We couldn’t find that page', lead: 'It may have moved or no longer exists.' })}
 <section class="section section--tight-top"><div class="container narrow center">
-  <div class="btn-row btn-row--center"><a class="btn btn--dark" href="/">Homepage</a><a class="btn btn--outline" href="/#faq">Read the FAQ</a><a class="btn btn--outline" href="/#contact">Contact us</a></div>
+  <div class="btn-row btn-row--center"><a class="btn btn--dark" href="/">Homepage</a><a class="btn btn--outline" href="/learn/#faq">Read the FAQ</a><a class="btn btn--outline" href="/contact/">Contact us</a></div>
 </div></section>`,
 };

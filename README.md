@@ -37,16 +37,20 @@ and won't send. Setup steps: `docs/N8N-FORM-SETUP.md`.
 
 ## Structure
 
-The homepage (`/`) holds every section, each reachable from the menu and the sticky section bar:
-Services · How it works · Who does what · 401(k) basics · FAQ · About · Visit & contact (meeting form).
-`/privacy-policy/`, `/terms/` and `/disclosures/` are separate pages under Florida law,
-plus `/thank-you/` and `404.html`.
+Pages: `/` home · `/self-directed-401k/` · `/self-directed-ira/` (education) · `/compare-plans/` ·
+`/learn/` (knowledge library + FAQ) · `/about/` · `/contact/` (call-to-book / n8n meeting form) ·
+`/clarity-session/` (standalone landing page with a 3-step booking-request wizard; no payments) ·
+`/privacy-policy/`, `/terms/` and `/disclosures/` (Florida), plus `/thank-you/` and `404.html`.
+
+Clarity Session price, length, host and guarantee are set in `site.config.mjs` → `session`
+(placeholders show until then). Booking requests post to `session.bookingWebhookUrl`
+(or the main form webhook); until one is set, the wizard tells visitors to call.
 
 ## Design
 
-- **Palette:** deep ocean `#0F2E33`, flamingo `#D9466C` (buttons), aqua `#5CC8BC`, pink `#F7A8BC`, shell `#FCFAF6`
-- **Type:** DM Serif Display (display) and Instrument Sans (text), both self-hosted
-- **Logo:** a rounded diamond with a palm leaning over a wooden quay above the water (`src/brand.mjs`)
-- **Hero:** drone video past Brickell Key toward the Miami skyline (desktop only; phones get the poster image)
+- **Palette:** midnight harbor `#0C1B26`, mango `#F4A93B` (buttons, dark text), palm green `#17704F`, mint `#8FDDB8`, sand `#F2E9DA`, shell `#FBF8F2`
+- **Type:** Bricolage Grotesque (display) and Manrope (text), both self-hosted
+- **Logo:** a rounded diamond with a palm leaning over a wooden quay above the water (`src/brand.mjs`) — unchanged, matches the Google Business Profile
+- **Heroes:** background videos (skyline, marina, sunset bay, night skyline) on desktop; phones get poster images. Full-width photo sections with glass cards.
 
 See `docs/` for the launch checklist, media sources, Search Console and Google Business Profile steps.

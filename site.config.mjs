@@ -79,17 +79,41 @@ export default {
    * See docs/N8N-FORM-SETUP.md.
    */
   form: { name: 'consultation', provider: 'n8n', webhookUrl: null },
+
+  /**
+   * Palmquay Clarity Session — paid one-on-one planning call (front end only).
+   * null = not decided yet → a marked placeholder shows on the page.
+   * Payments are NOT connected; the booking wizard sends a request only.
+   */
+  session: {
+    name: 'Clarity Session',
+    price: null, // e.g. '$149' — owner to set
+    minutes: null, // e.g. 30 — owner to set
+    host: null, // name and credentials of the person who leads sessions
+    guarantee: null, // owner's satisfaction / refund terms, in plain words
+    bookingWebhookUrl: null, // n8n webhook for session requests (https), or null
+  },
   analytics: { plausibleDomain: null },
 
   /** MEDIA — self-hosted, people-free imagery in src/assets/media/. */
   media: {
     // Pexels video 6345130 — drone past Brickell Key toward the Miami skyline at sunset (Pexels License)
     heroVideo: { webm: '/assets/media/hero.webm', mp4: '/assets/media/hero.mp4', poster: '/assets/media/hero-poster.webp' },
+    // Additional hero videos (Pexels License, no identifiable people) — sources in docs/MEDIA.md
+    videos: {
+      skyline: { webm: '/assets/media/hero.webm', mp4: '/assets/media/hero.mp4', poster: '/assets/media/hero-poster.webp' },
+      marina: { webm: '/assets/media/marina.webm', mp4: '/assets/media/marina.mp4', poster: '/assets/media/marina-poster.webp' }, // Pexels 11094699 (0–7 s)
+      sunset: { webm: '/assets/media/sunset.webm', mp4: '/assets/media/sunset.mp4', poster: '/assets/media/sunset-poster.webp' }, // Pexels 11094699 (28–49 s)
+      night: { webm: '/assets/media/night.webm', mp4: '/assets/media/night.mp4', poster: '/assets/media/night-poster.webp' }, // Pexels 19109601
+    },
     // Stock photos from Pexels (Pexels License), no identifiable people — sources in docs/MEDIA.md
     images: {
       bay: { src: '/assets/media/bay.webp', pos: '50% 60%', alt: 'Palm-lined causeway and sailboats on Biscayne Bay at dusk' },
       downtown: { src: '/assets/media/downtown.webp', pos: '50% 45%', alt: 'Downtown Miami towers and palm trees under a blue sky' },
       causeway: { src: '/assets/media/causeway.webp', pos: '50% 55%', alt: 'Biscayne Bay and a palm-lined causeway under summer clouds' },
+      park: { src: '/assets/media/park.webp', pos: '50% 50%', alt: 'Palm-filled bayfront park with Biscayne Bay and the downtown Miami skyline' },
+      port: { src: '/assets/media/port.webp', pos: '50% 50%', alt: 'Miami skyline and the port channel under a violet sunset' },
+      palms: { src: '/assets/media/palms.webp', pos: '50% 50%', alt: 'Tall palm trees framing a waterway with the Miami skyline in the distance' },
     },
   },
 };

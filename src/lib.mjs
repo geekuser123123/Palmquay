@@ -172,7 +172,7 @@ export function faqList(faqs, level = 3) {
     .join('')}</div>`;
 }
 
-export function ctaBand({ heading, text, button = 'Request a Meeting', href = '/#contact' }) {
+export function ctaBand({ heading, text, button = 'Request a Meeting', href = '/contact/' }) {
   return `<section class="cta" aria-labelledby="cta-h">
   <div class="cta__media">${mediaImg('causeway', { cls: 'cta__img', decorative: true })}</div>
   <div class="container cta__inner">
@@ -215,7 +215,7 @@ export function guideLayout(sections, body, { cta = true } = {}) {
   <aside class="guide__toc" aria-label="On this page">
     <p class="guide__toc-h">On this page</p>
     <ol>${sections.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol>
-    ${cta ? `<div class="guide__toc-cta"><p>Questions about your situation?</p><a class="btn btn--accent btn--sm" href="/#contact">Request a Meeting</a></div>` : ''}
+    ${cta ? `<div class="guide__toc-cta"><p>Questions about your situation?</p><a class="btn btn--accent btn--sm" href="/contact/">Request a Meeting</a></div>` : ''}
   </aside>
   <article class="guide__body prose">${body}</article>
 </div>`;
