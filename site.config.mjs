@@ -24,7 +24,7 @@ export default {
     legalName: null, // PRIVATE — schema only, and only if different from publicName
     publicName: 'Palmquay',
     tagline: 'Solo & Self-Directed 401(k) Plan Support',
-    publicNameConfirmed: false, // true once the fictitious name is registered (Florida Division of Corporations, Sunbiz)
+    publicNameConfirmed: true, // confirmed by owner: registered with the Florida Division of Corporations (Sunbiz)
     owner: null, // optional
     foundingYear: null,
 
