@@ -87,9 +87,9 @@ export default {
    */
   session: {
     name: 'Clarity Session',
-    price: null, // e.g. '$149' — owner to set
-    minutes: null, // e.g. 30 — owner to set
-    host: null, // name and credentials of the person who leads sessions
+    price: '$125',
+    minutes: 15,
+    host: 'Our in-house attorney', // owner asked to show the role, not a name
     guarantee: null, // owner's satisfaction / refund terms, in plain words
     bookingWebhookUrl: null, // n8n webhook for session requests (https), or null
   },
