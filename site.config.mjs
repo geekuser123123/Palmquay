@@ -90,7 +90,7 @@ export default {
     price: '$125',
     minutes: 15,
     host: 'Session led by a licensed attorney', // owner asked to show the role, not a name
-    guarantee: null, // owner's satisfaction / refund terms, in plain words
+    guarantee: 'Full refund if you’re not satisfied.',
     bookingWebhookUrl: null, // n8n webhook for session requests (https), or null
   },
   analytics: { plausibleDomain: null },
