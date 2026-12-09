@@ -6,7 +6,7 @@ Run `node build.mjs` to see what's still missing. Nothing on the site has been i
 
 - [x] Name: **Palmquay**
 - [x] Phone: **(786) 460-5530**
-- [x] Site URL: `https://palmquay401k.com` (custom domain; `www` redirects to it; the old workers.dev address still works)
+- [x] Site URL: `https://palmquay.kevin-c4h.workers.dev`
 - [x] Hours: **Monday–Friday, 9:00 AM – 5:00 PM (Eastern Time)**, office meetings by appointment
 - [x] Business type: **storefront office** at **99 NW 183rd St, North Miami Beach, FL 33169** (Google Business Profile "Local store")
 - [x] Services confirmed: plan setup, records and valuations, Form 5500-EZ preparation, ongoing

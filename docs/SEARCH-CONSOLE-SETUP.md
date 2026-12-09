@@ -3,7 +3,7 @@
 > Search Console verification is **not** done until the site owner completes these
 > steps and Google confirms it. Nothing in this repository verifies it automatically.
 
-**Current address:** `https://palmquay401k.com` (custom domain; the earlier address was `https://palmquay.kevin-c4h.workers.dev`)
+**Current address:** `https://palmquay.kevin-c4h.workers.dev`
 (set in `site.config.mjs → site.url`)
 
 ## What the website already provides
@@ -57,7 +57,7 @@ Use this once you own a domain such as `palmquay.com`.
    Canonicals, the sitemap, robots.txt, structured data and the form's thank-you redirect all switch over.
 
 ### 2. Add a Domain property
-1. Search Console → **Add property** → **Domain** and enter `palmquay401k.com`.
+1. Search Console → **Add property** → **Domain** and enter `palmquay.com`.
    Don't include `https://` or `www`.
 2. Copy the **TXT record** (`google-site-verification=XXXXXXXX`).
 
@@ -71,7 +71,7 @@ Don't remove existing TXT records, such as SPF.
 
 ### 4. Verify and submit
 1. Wait for DNS propagation (minutes to 48 hours), then click **Verify**.
-   Check the record with `dig TXT palmquay401k.com +short`.
+   Check the record with `dig TXT palmquay.com +short`.
 2. **Sitemaps** → submit `sitemap.xml`.
 3. Keep the TXT record permanently.
 4. Keep the old workers.dev URL-prefix property for reference.
