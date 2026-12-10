@@ -661,3 +661,7 @@ address { font-style: normal; }
 .js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
 
 .slots__note { grid-column: 1 / -1; margin: 0; padding: .9rem 1rem; border: 1px dashed var(--line); border-radius: var(--r); color: var(--text-soft); font-size: .92rem; }
+
+/* live availability: month lookup in progress */
+.is-loading .cal__day { opacity: .45; }
+.is-loading { cursor: progress; }
