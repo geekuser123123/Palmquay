@@ -121,7 +121,7 @@ export default {
     crmTest: {
       slotsWebhookUrl: 'https://n8n.coreautomations.org/webhook/palmquay-crm-slots',
       bookingWebhookUrl: 'https://n8n.coreautomations.org/webhook/palmquay-clarity-crm',
-      stripePublishableKey: '', // Stripe TEST publishable key (pk_test_…)
+      stripePublishableKey: 'pk_test_51UI6ja2c0Q84dTy8JJT3865xKgK10bn2HvHDSVIzY8rFMFDHNEai9YXDRId8A37bdeET4Bgk11pWlepaxcHXwfs100LGKoYcxw', // Stripe TEST publishable key (public)
     },
   },
   analytics: { plausibleDomain: null },
