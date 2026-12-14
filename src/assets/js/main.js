@@ -369,7 +369,14 @@
     const errEl = $m('[data-mb-err]');
     const setErr = (m) => { errEl.textContent = m || ''; errEl.hidden = !m; if (m) errEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     const parts = { view: $m('[data-mb-view]'), pick: $m('[data-mb-pick]'), cancel: $m('[data-mb-cancelbox]'), done: $m('[data-mb-done]') };
-    const showPart = (k) => { $m('[data-mb-loading]').hidden = true; Object.entries(parts).forEach(([n, el]) => { el.hidden = n !== k; }); const h = parts[k].querySelector('h2, h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } };
+    // Move focus to the new heading only after the visitor acts (not on first load), for screen readers.
+    const showPart = (k, focus = true) => {
+      $m('[data-mb-loading]').hidden = true;
+      Object.entries(parts).forEach(([n, el]) => { el.hidden = n !== k; });
+      const h = parts[k].querySelector('h2');
+      if (h && focus) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      if (focus) mb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
     const fail = (m) => { $m('[data-mb-loading]').hidden = true; setErr(m); };
     const call = async (body) => {
       const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, ...body }) });
@@ -379,17 +386,26 @@
     };
     let current = null;
     const whenText = (b) => `${b.date} at ${b.time} (${b.tz})`;
-    const render = (d) => {
+    const tz = mb.dataset.tz || 'America/Chicago';
+    const part = (iso, opts) => { try { return new Intl.DateTimeFormat('en-US', { timeZone: tz, ...opts }).format(new Date(iso)); } catch (e) { return ''; } };
+    const render = (d, focus = false) => {
       current = d;
       const b = d.booking;
-      const dl = $m('[data-mb-details]'); dl.innerHTML = '';
-      [['When', whenText(b)], ['Length', `Up to ${b.minutes || 15} minutes`], ['How', 'Phone call — we’ll call you'], ['Status', b.status === 'Cancelled' ? 'Cancelled' : 'Confirmed']]
-        .forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
-      $m('[data-mb-note]').textContent = d.message || (d.closes_label ? `You can change this booking online until ${d.closes_label}.` : '');
+      const set = (sel, v) => { $m(sel).textContent = v; };
+      set('[data-mb-dow]', part(b.start, { weekday: 'short' }) || b.date.slice(0, 3));
+      set('[data-mb-dnum]', part(b.start, { day: 'numeric' }));
+      set('[data-mb-mon]', part(b.start, { month: 'short' }));
+      set('[data-mb-time]', b.time);
+      set('[data-mb-long]', b.date);
+      const cancelled = b.status === 'Cancelled';
+      const st = $m('[data-mb-status]'); st.textContent = cancelled ? 'Cancelled' : 'Confirmed'; st.classList.toggle('is-cancelled', cancelled);
+      const note = d.message || (d.closes_label ? `You can reschedule or cancel online until ${d.closes_label}.` : '');
+      set('[data-mb-note-text]', note); $m('[data-mb-note]').hidden = !note;
       $m('[data-mb-resched]').hidden = !d.can_reschedule;
       $m('[data-mb-cancel]').hidden = !d.can_cancel;
       $m('[data-mb-actions]').hidden = !d.can_reschedule && !d.can_cancel;
-      showPart('view');
+      set('[data-mb-current]', whenText(b));
+      showPart('view', focus);
     };
     const load = async () => {
       if (!token) { fail(`This link is incomplete. Please use the “Cancel or reschedule” button in your confirmation email${orCall}.`); return; }
@@ -452,7 +468,9 @@
       if (more) m.append(...more);
       showPart('done'); parts.done.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
-    $m('[data-mb-resched]').addEventListener('click', () => { setErr(''); picked = null; slotsEl.innerHTML = ''; slotsH.textContent = 'Choose a day to see times'; renderCal(); showPart('pick'); });
+    const openPicker = () => { setErr(''); picked = null; slotsEl.innerHTML = ''; slotsH.textContent = 'Choose a day to see times'; renderCal(); showPart('pick'); };
+    $m('[data-mb-resched]').addEventListener('click', openPicker);
+    $m('[data-mb-switch]').addEventListener('click', openPicker);
     $m('[data-mb-cancel]').addEventListener('click', () => { setErr(''); $m('[data-mb-cancel-when]').textContent = `Your session on ${whenText(current.booking)} will be cancelled and the time released.`; showPart('cancel'); });
     mb.querySelectorAll('[data-mb-back]').forEach((b) => b.addEventListener('click', () => { setErr(''); showPart('view'); }));
     $m('[data-mb-confirm]').addEventListener('click', async (e) => {
