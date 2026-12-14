@@ -14,3 +14,7 @@
 
 /session-crm-test/*
   X-Robots-Tag: noindex, nofollow
+
+/manage-booking/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer

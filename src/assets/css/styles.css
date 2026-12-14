@@ -683,3 +683,9 @@ address { font-style: normal; }
 /* footer credit */
 .footer .footer__bottom a.footer__credit { color: var(--mint); font-weight: 700; text-decoration: none; }
 .footer .footer__bottom a.footer__credit:hover { text-decoration: underline; }
+
+/* Manage booking page */
+.mbk__loading { margin: 0; color: var(--text-soft); }
+.mbk .review { margin-bottom: 1rem; }
+.mbk [data-mb-done-more] a { font-weight: 700; }
+.mbk [tabindex="-1"]:focus { outline: none; }

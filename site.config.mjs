@@ -113,6 +113,8 @@ export default {
     openDays: [1, 2, 4],               // Mon, Tue, Thu — the attorney's available days (0 = Sun … 6 = Sat)
     slotsSourceTimeZone: 'America/Chicago', // the zone the n8n workflow returns times in
     slotsWindow: ['09:30', '15:00'],   // daily window requested, in slotsSourceTimeZone
+    // n8n "Manage Booking - Palmquay (Tax Academy CRM)": powers /manage-booking/ (cancel or reschedule, linked from booking emails).
+    manageWebhookUrl: 'https://n8n.coreautomations.org/webhook/palmquay-crm-manage',
     /**
      * Hidden test page /session-crm-test/ (noindex, not linked, not in the sitemap):
      * the same booking form wired to the Tax Academy CRM workflows and the Stripe sandbox.

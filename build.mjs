@@ -17,10 +17,11 @@ import { privacy, terms, disclosures, thankYou, notFound } from './src/pages/leg
 import { sd401k, sdIra, compare } from './src/pages/plans.mjs';
 import { learn, about, contact } from './src/pages/company.mjs';
 import session, { sessionCrmTest } from './src/pages/session.mjs';
+import manageBooking from './src/pages/manage.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
-const pages = [home, sd401k, sdIra, compare, learn, about, contact, session, privacy, terms, disclosures, thankYou, notFound, sessionCrmTest].filter(Boolean);
+const pages = [home, sd401k, sdIra, compare, learn, about, contact, session, privacy, terms, disclosures, thankYou, notFound, sessionCrmTest, manageBooking].filter(Boolean);
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
@@ -35,7 +36,7 @@ await cp(join(root, 'src/static'), out, { recursive: true });
   const bookUrl = S.bookingWebhookUrl || cfg.form.webhookUrl;
   const pay = !!(S.payment && S.payment.stripePublishableKey && bookUrl);
   const T = S.crmTest && S.crmTest.stripePublishableKey ? S.crmTest : {};
-  const connect = [...new Set([S.slotsWebhookUrl, bookUrl, T.slotsWebhookUrl, T.bookingWebhookUrl].filter(Boolean).map((u) => new URL(u).origin))];
+  const connect = [...new Set([S.slotsWebhookUrl, bookUrl, T.slotsWebhookUrl, T.bookingWebhookUrl, S.manageWebhookUrl].filter(Boolean).map((u) => new URL(u).origin))];
   if (pay) connect.push('https://api.stripe.com');
   let csp = (await readFile(hp, 'utf8'))
     .replace(' __FORM_ORIGIN__', formOrigin ? ' ' + formOrigin : '')
