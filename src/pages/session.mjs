@@ -22,6 +22,7 @@ const TEST = T ? {
   book: httpsUrl(T.bookingWebhookUrl, 'session.crmTest.bookingWebhookUrl'),
   slots: httpsUrl(T.slotsWebhookUrl, 'session.crmTest.slotsWebhookUrl'),
   pay: { ...S.payment, stripePublishableKey: T.stripePublishableKey },
+  sameDay: true, // the CRM's own minimum-notice rule decides which of today's times are still open
 } : null;
 
 const len = () => (S.minutes ? `${esc(S.minutes)}-minute` : ph(null, 'Clarity Session length (minutes)'));
@@ -52,7 +53,7 @@ function wizard(o = {}) {
   const BOOK_URL = o.book || BOOK_URL_MAIN;
   const SLOTS_URL = o.slots || SLOTS_URL_MAIN;
   const PAY = o.pay || PAY_MAIN;
-  return `<form class="wiz" name="clarity-session" method="POST" action="${esc(BOOK_URL || '#')}" novalidate data-wizard${BOOK_URL ? '' : ' data-form-disabled'}${SLOTS_URL ? ` data-slots-url="${esc(SLOTS_URL)}" data-slots-tz="${esc(S.slotsTimeZone || 'America/New_York')}" data-slots-src-tz="${esc(S.slotsSourceTimeZone || S.slotsTimeZone || 'America/New_York')}" data-slots-window="${esc((S.slotsWindow || ['00:00', '23:59']).join('-'))}"` : ''}${Array.isArray(S.openDays) ? ` data-open-days="${S.openDays.map(Number).filter((n) => n >= 0 && n <= 6).join(',')}"` : ''}${PAY ? ` data-pay-key="${esc(PAY.stripePublishableKey)}" data-pay-amount="${Number(PAY.amountCents)}" data-pay-minutes="${Number(S.minutes) || 15}" data-pay-processor="${esc(PAY.processorName)}" data-business="${esc(B.publicName)}"` : ''}>
+  return `<form class="wiz" name="clarity-session" method="POST" action="${esc(BOOK_URL || '#')}" novalidate data-wizard${o.sameDay ? ' data-same-day' : ''}${BOOK_URL ? '' : ' data-form-disabled'}${SLOTS_URL ? ` data-slots-url="${esc(SLOTS_URL)}" data-slots-tz="${esc(S.slotsTimeZone || 'America/New_York')}" data-slots-src-tz="${esc(S.slotsSourceTimeZone || S.slotsTimeZone || 'America/New_York')}" data-slots-window="${esc((S.slotsWindow || ['00:00', '23:59']).join('-'))}"` : ''}${Array.isArray(S.openDays) ? ` data-open-days="${S.openDays.map(Number).filter((n) => n >= 0 && n <= 6).join(',')}"` : ''}${PAY ? ` data-pay-key="${esc(PAY.stripePublishableKey)}" data-pay-amount="${Number(PAY.amountCents)}" data-pay-minutes="${Number(S.minutes) || 15}" data-pay-processor="${esc(PAY.processorName)}" data-business="${esc(B.publicName)}"` : ''}>
   <input type="hidden" name="form_name" value="clarity-session">
   <input type="hidden" name="business" value="${esc(B.publicName)}">
   <input type="hidden" name="site" value="${SITE}/">
