@@ -113,6 +113,16 @@ export default {
     openDays: [1, 2, 4],               // Mon, Tue, Thu — the attorney's available days (0 = Sun … 6 = Sat)
     slotsSourceTimeZone: 'America/Chicago', // the zone the n8n workflow returns times in
     slotsWindow: ['09:30', '15:00'],   // daily window requested, in slotsSourceTimeZone
+    /**
+     * Hidden test page /session-crm-test/ (noindex, not linked, not in the sitemap):
+     * the same booking form wired to the Tax Academy CRM workflows and the Stripe sandbox.
+     * Empty stripePublishableKey = page not built. Remove this block after testing.
+     */
+    crmTest: {
+      slotsWebhookUrl: 'https://n8n.coreautomations.org/webhook/palmquay-crm-slots',
+      bookingWebhookUrl: 'https://n8n.coreautomations.org/webhook/palmquay-clarity-crm',
+      stripePublishableKey: '', // Stripe TEST publishable key (pk_test_…)
+    },
   },
   analytics: { plausibleDomain: null },
 

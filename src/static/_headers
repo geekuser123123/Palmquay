@@ -11,3 +11,6 @@
 
 /thank-you/*
   X-Robots-Tag: noindex
+
+/session-crm-test/*
+  X-Robots-Tag: noindex, nofollow
