@@ -199,6 +199,7 @@
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ from_time: `${ymd}T${winFrom}:00${srcOff}`, to_time: `${ymd}T${winTo}:00${srcOff}`, timezone: srcTz }),
         });
+        if (res.status === 429) { if (id !== slotsReq) return; slotsEl.removeAttribute('aria-busy'); slotsEl.innerHTML = ''; note('Too many requests. Please wait a minute and try again.'); return; }
         if (!res.ok) throw new Error(res.status);
         let data = await res.json();
         if (Array.isArray(data)) data = data[0] || {};
@@ -331,7 +332,7 @@
           attribution: { last_touch: utm() },
         };
         const res = await fetch(wiz.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        if (!res.ok) throw new Error('server');
+        if (!res.ok && res.status !== 429) throw new Error('server'); // 429 = rate limited; its message is shown below
         let data = await res.json().catch(() => ({}));
         if (Array.isArray(data)) data = data[0] || {};
         if (data.success === true || data.confirmed === true || data.status === 'success') {
@@ -380,7 +381,7 @@
     const fail = (m) => { $m('[data-mb-loading]').hidden = true; setErr(m); };
     const call = async (body) => {
       const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, ...body }) });
-      if (!r.ok) throw new Error('server');
+      if (!r.ok && r.status !== 429) throw new Error('server'); // 429 = rate limited; shown via d.message
       let d = await r.json(); if (Array.isArray(d)) d = d[0] || {};
       return d || {};
     };
